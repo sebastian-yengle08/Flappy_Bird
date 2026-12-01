@@ -1,0 +1,187 @@
+{
+  "$schema": "https://www.designtokens.org/schema.json",
+  "name": "Flappy Bird Q-Learning",
+  "color": {
+    "light": {
+      "ink": {
+        "$value": "#0e1a2b",
+        "$type": "color"
+      },
+      "ink2": {
+        "$value": "#1b2b44",
+        "$type": "color"
+      },
+      "paper": {
+        "$value": "#f4f6f9",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "#d8dee8",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#2b3a50",
+        "$type": "color"
+      },
+      "line-strong": {
+        "$value": "#aab7cb",
+        "$type": "color"
+      },
+      "track": {
+        "$value": "#e3e8f0",
+        "$type": "color"
+      },
+      "bar": {
+        "$value": "#9aa9c0",
+        "$type": "color"
+      },
+      "tint": {
+        "$value": "#e9eef5",
+        "$type": "color"
+      },
+      "tint2": {
+        "$value": "#e6f1f2",
+        "$type": "color"
+      },
+      "stage-line": {
+        "$value": "#2a3b57",
+        "$type": "color"
+      },
+      "stage-edge": {
+        "$value": "#3a4d6c",
+        "$type": "color"
+      },
+      "err-bg": {
+        "$value": "#fbeceb",
+        "$type": "color"
+      },
+      "err-ink": {
+        "$value": "#7a1d17",
+        "$type": "color"
+      },
+      "stage-bg": {
+        "$value": "#0e1a2b",
+        "$type": "color"
+      },
+      "field": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "sea": {
+        "$value": "#0b6e7a",
+        "$type": "color"
+      },
+      "sea-d": {
+        "$value": "#095763",
+        "$type": "color"
+      },
+      "sun": {
+        "$value": "#f2b01e",
+        "$type": "color"
+      },
+      "ok": {
+        "$value": "#1d6b34",
+        "$type": "color"
+      },
+      "bad": {
+        "$value": "#a3261e",
+        "$type": "color"
+      },
+      "display": {
+        "$value": "'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "'Newsreader',Georgia,'Times New Roman',serif",
+        "$type": "color"
+      }
+    },
+    "dark": {
+      "paper": {
+        "$value": "#0b1220",
+        "$type": "color"
+      },
+      "ink": {
+        "$value": "#e8eef8",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "#b6c3d9",
+        "$type": "color"
+      },
+      "line": {
+        "$value": "#26354f",
+        "$type": "color"
+      },
+      "line-strong": {
+        "$value": "#3a4d6c",
+        "$type": "color"
+      },
+      "track": {
+        "$value": "#1b2a42",
+        "$type": "color"
+      },
+      "bar": {
+        "$value": "#5c6f90",
+        "$type": "color"
+      },
+      "tint": {
+        "$value": "#15223a",
+        "$type": "color"
+      },
+      "tint2": {
+        "$value": "#13303a",
+        "$type": "color"
+      },
+      "sea": {
+        "$value": "#2fa3b3",
+        "$type": "color"
+      },
+      "sea-d": {
+        "$value": "#7ccfda",
+        "$type": "color"
+      },
+      "field": {
+        "$value": "#101b2e",
+        "$type": "color"
+      },
+      "err-bg": {
+        "$value": "#3a1714",
+        "$type": "color"
+      },
+      "err-ink": {
+        "$value": "#ffb4ab",
+        "$type": "color"
+      }
+    }
+  },
+  "radius": {
+    "lg": {
+      "$value": "26px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "sm": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "xs": {
+      "$value": "8px",
+      "$type": "dimension"
+    }
+  },
+  "motion": {
+    "ease": {
+      "$value": "cubic-bezier(.2,.7,.2,1)"
+    },
+    "dur-fast": {
+      "$value": "120ms"
+    },
+    "dur": {
+      "$value": "220ms"
+    }
+  }
+}

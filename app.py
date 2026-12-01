@@ -113,7 +113,7 @@ PAGE = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0e1a2b;--ink2:#1b2b44;--paper:#f4f6f9;--line:#d8dee8;--muted:#2b3a50;--line-strong:#aab7cb;--track:#e3e8f0;--bar:#9aa9c0;--tint:#e9eef5;--tint2:#e6f1f2;--stage-line:#2a3b57;--stage-edge:#3a4d6c;--r-lg:26px;--stage-bg:#0e1a2b;--field:#ffffff;--r-md:12px;--r-sm:10px;--r-xs:8px;--sea:#0b6e7a;--sea-d:#095763;--sun:#f2b01e;--ok:#1d6b34;--bad:#a3261e;
+:root{--ink:#0e1a2b;--ink2:#1b2b44;--paper:#f4f6f9;--line:#d8dee8;--muted:#2b3a50;--line-strong:#aab7cb;--track:#e3e8f0;--bar:#9aa9c0;--tint:#e9eef5;--tint2:#e6f1f2;--stage-line:#2a3b57;--stage-edge:#3a4d6c;--r-lg:26px;--ease:cubic-bezier(.2,.7,.2,1);--dur-fast:120ms;--dur:220ms;--err-bg:#fbeceb;--err-ink:#7a1d17;--stage-bg:#0e1a2b;--field:#ffffff;--r-md:12px;--r-sm:10px;--r-xs:8px;--sea:#0b6e7a;--sea-d:#095763;--sun:#f2b01e;--ok:#1d6b34;--bad:#a3261e;
 --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--text:'Newsreader',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -133,7 +133,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 20px 56px;display:grid;grid-tem
 .stage .ghost{background:transparent;color:#e8eef8;border:1px solid var(--stage-edge)}
 .stage .ghost:hover{background:#1b2b44}
 button{font:500 .95rem var(--display);padding:11px 16px;min-height:44px;border:0;border-radius:var(--r-sm);background:var(--sea);color:#fff;cursor:pointer;
- transition-property:transform,background-color,box-shadow;transition-duration:150ms;transition-timing-function:ease-out}
+ transition-property:transform,background-color,box-shadow;transition-duration:var(--dur-fast);transition-timing-function:var(--ease)}
 button:hover{background:var(--sea-d)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:progress}
 button.line{background:var(--field);color:var(--sea-d);box-shadow:inset 0 0 0 1.5px var(--sea)}button.line:hover{background:var(--tint2)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -148,7 +148,7 @@ h2{font:700 1.15rem/1.2 var(--display);margin:0 0 14px;letter-spacing:-.01em}
 .gauge{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center;margin:10px 0}
 @media(max-width:480px){.gauge{grid-template-columns:104px minmax(0,1fr) 46px;font-size:.92rem}}
 .track{height:18px;background:var(--track);border-radius:9px;overflow:hidden}
-.track i{display:block;height:100%;width:0;background:var(--bar);border-radius:9px;transition-property:width,background-color;transition-duration:120ms;transition-timing-function:ease-out}
+.track i{display:block;height:100%;width:0;background:var(--bar);border-radius:9px;transition-property:width,background-color;transition-duration:var(--dur-fast);transition-timing-function:var(--ease)}
 .track i.win{background:var(--sun)}
 .gauge b{font:600 1rem var(--display);font-variant-numeric:tabular-nums;text-align:right}
 .why{margin:12px 0 0;color:var(--muted);text-wrap:pretty}
@@ -164,19 +164,28 @@ table{width:100%;border-collapse:collapse;font-size:.97rem}
 th,td{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line)}th{font:600 .92rem var(--display);color:var(--muted)}
 td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .foot{max-width:1120px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.92rem}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0b1220;--ink:#e8eef8;--muted:#b6c3d9;--line:#26354f;--line-strong:#3a4d6c;--track:#1b2a42;--bar:#5c6f90;--tint:#15223a;--tint2:#13303a;--sea:#2fa3b3;--sea-d:#7ccfda;--field:#101b2e}}
-:root[data-theme="dark"]{--paper:#0b1220;--ink:#e8eef8;--muted:#b6c3d9;--line:#26354f;--line-strong:#3a4d6c;--track:#1b2a42;--bar:#5c6f90;--tint:#15223a;--tint2:#13303a;--sea:#2fa3b3;--sea-d:#7ccfda;--field:#101b2e}
-@media(prefers-reduced-motion:reduce){button,.track i{transition:none}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0b1220;--ink:#e8eef8;--muted:#b6c3d9;--line:#26354f;--line-strong:#3a4d6c;--track:#1b2a42;--bar:#5c6f90;--tint:#15223a;--tint2:#13303a;--sea:#2fa3b3;--sea-d:#7ccfda;--field:#101b2e;--err-bg:#3a1714;--err-ink:#ffb4ab}}
+:root[data-theme="dark"]{--paper:#0b1220;--ink:#e8eef8;--muted:#b6c3d9;--line:#26354f;--line-strong:#3a4d6c;--track:#1b2a42;--bar:#5c6f90;--tint:#15223a;--tint2:#13303a;--sea:#2fa3b3;--sea-d:#7ccfda;--field:#101b2e;--err-bg:#3a1714;--err-ink:#ffb4ab}
+@media(prefers-reduced-motion:reduce){*{transition-duration:0ms!important;animation:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.err{margin:12px 0 0;padding:10px 12px;border-radius:var(--r-sm);background:var(--err-bg);color:var(--err-ink);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+.err button{min-height:40px;padding:8px 12px}
+.err[hidden]{display:none}
+details.more{margin-top:10px}details.more summary{cursor:pointer;color:var(--sea-d);font:500 .92rem var(--display)}
+details.more p{margin:8px 0 0}
+canvas:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 </style></head><body>
 <header class="top"><div><h1>Un agente que aprendió a jugar Flappy Bird</h1>
 <p>Decide mirando una tabla de 7 200 valores Q. Elige una partida y observa qué valor gana en cada paso.</p></div>
 <nav><a href="https://github.com/sebastian-yengle08/Flappy_Bird" target="_blank" rel="noopener">Código</a><a href="https://colab.research.google.com/drive/1pZurb6Atj5QT_7hb1Ha10muqQY7Yf_aH" target="_blank" rel="noopener">Cuaderno</a></nav></header>
 <main>
-<div class="stage"><canvas id="c" width="288" height="512" aria-label="Partida de Flappy Bird jugada por el agente"></canvas>
-<div class="prog"><i id="pg"></i></div>
+<div class="stage"><canvas id="c" width="288" height="512" tabindex="0" role="img" aria-label="Partida de Flappy Bird jugada por el agente. Toca o pulsa espacio para pausar."></canvas>
+<div class="prog" aria-hidden="true"><i id="pg"></i></div>
+<div id="err" class="err" role="alert" hidden><span>No se pudo calcular la partida.</span><button id="retry" class="line">Reintentar</button></div>
 <div class="tools"><button id="pp" class="ghost" title="Barra espaciadora">Pausa</button><button id="rp" class="ghost">Repetir</button></div></div>
 <div>
 <section><h2>Resultado de la partida</h2>
+<p id="live" class="sr" role="status" aria-live="polite"></p>
 <div class="nums"><div><b id="sc">–</b><span>Puntaje</span></div><div><b id="st">–</b><span>Pasos</span></div><div><b id="rs">–</b><span>Final</span></div></div>
 <p class="cmp" id="cmp" style="display:none"></p></section>
 <section><h2>Qué decide el agente</h2>
@@ -192,7 +201,7 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 <div><label for="sp">Velocidad</label><select id="sp"><option value="45">Lenta</option><option value="25" selected>Normal</option><option value="10">Rápida</option></select></div></div>
 <label for="lr">Aprendizaje en vivo</label>
 <select id="lr"><option value="0" selected>Ninguno: usa la Q-Table entrenada</option><option value="100">100 episodios</option><option value="500">500 episodios</option><option value="1000">1000 episodios</option></select>
-<p class="hint" id="lnote">Con aprendizaje en vivo, el agente repite la partida de esta semilla y corrige Q tras cada error. Conserva el mejor intento. La Q-Table publicada no cambia.</p>
+<details class="more"><summary>¿Qué hace el aprendizaje en vivo?</summary><p class="hint" id="lnote">El agente repite la partida de esta semilla y corrige Q tras cada error. Conserva el mejor intento. La Q-Table publicada no cambia.</p></details>
 <div class="btns"><button id="go">Jugar partida</button><button id="rnd" class="line">Semilla al azar</button></div></section>
 <section><h2>Resultados del informe (semilla 42)</h2>
 <table><tr><th>Métrica en 200 partidas de prueba</th><th>Valor</th></tr>
@@ -202,8 +211,9 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 <p class="foot">Proyecto de IA Principios y Técnicas, UPAO (NRC 5028). El agente juega con política greedy (ε = 0).</p>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 cv.width=288*dpr;cv.height=512*dpr;g.scale(dpr,dpr);
-let timer=null,D=null,k=0,paused=false;
+let timer=null,D=null,k=0,paused=false,ovA=0;
 const clouds=[[30,80,1],[170,140,.8],[250,50,.7],[90,200,.6]];
 function cloud(x,y,s){g.fillStyle='rgba(255,255,255,.85)';[[0,0,16],[16,-6,20],[36,0,15],[18,6,18]].forEach(([dx,dy,r])=>{g.beginPath();g.arc(x+dx*s,y+dy*s,r*s,0,7);g.fill();});}
 function city(E,off){g.fillStyle='#a9dbe3';for(let i=0;i<10;i++){const w=34,h=40+((i*37)%50),x=((i*w*1.1-off*.25)%(E.W+80)+E.W+80)%(E.W+80)-40;g.fillRect(x,E.GROUND-h,w,h);}}
@@ -215,7 +225,7 @@ g.fillStyle='#f7d51d';g.strokeStyle='#000';g.lineWidth=1.5;g.beginPath();g.ellip
 g.fillStyle='#f6a21e';g.beginPath();g.ellipse(-4,3+(flap?-5:2),7,4,flap?-.5:.4,0,7);g.fill();g.stroke();
 g.fillStyle='#fff';g.beginPath();g.arc(5,-4,4.2,0,7);g.fill();g.stroke();g.fillStyle='#000';g.beginPath();g.arc(6.4,-4,1.8,0,7);g.fill();
 g.fillStyle='#f0602a';g.beginPath();g.moveTo(10,0);g.lineTo(18,2);g.lineTo(10,5);g.closePath();g.fill();g.stroke();g.restore();}
-function draw(i){const E=D.env,f=D.frames[i],y=f[0],pipes=f[1],score=f[2],off=i*4;
+function draw(i){const E=D.env,f=D.frames[i],y=f[0],pipes=f[1],score=f[2],off=reduce?0:i*4;
 const sky=g.createLinearGradient(0,0,0,E.GROUND);sky.addColorStop(0,'#4ec0ca');sky.addColorStop(1,'#cdeff3');g.fillStyle=sky;g.fillRect(0,0,E.W,E.GROUND);
 clouds.forEach(([x,yy,s],n)=>cloud(((x-off*.15*s)%(E.W+80)+E.W+80)%(E.W+80)-40,yy,s));
 city(E,off);
@@ -225,20 +235,33 @@ g.fillStyle='#6aa83a';for(let x=-(off%24);x<E.W;x+=24){g.beginPath();g.moveTo(x,
 const prev=i?D.frames[i-1][0]:y,tilt=Math.max(-.5,Math.min(1.1,(y-prev)*.09));
 bird(E,y,tilt,i&&f[3]===1);
 g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=4;g.lineJoin='round';g.font='bold 38px Georgia';g.textAlign='center';g.strokeText(score,E.W/2,64);g.fillText(score,E.W/2,64);
-if(i===D.frames.length-1){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,200,E.W,90);g.fillStyle='#fff';g.font='bold 24px Georgia';g.lineWidth=0;g.fillText(D.crashed?'Chocó':'Llegó al límite',E.W/2,238);g.font='16px Georgia';g.fillText('Puntaje: '+D.score,E.W/2,266);}}
+if(i===D.frames.length-1&&ovA>0){g.save();g.globalAlpha=ovA;g.fillStyle='rgba(14,26,43,.8)';g.fillRect(0,190,E.W,110);
+g.fillStyle='#fff';g.textAlign='center';g.font='bold 22px Georgia';g.fillText(D.crashed?'Chocó':'Llegó al límite',E.W/2,226);
+g.font='15px Georgia';g.fillText(D.steps+' pasos · puntaje '+D.score,E.W/2,256);g.restore();}}
+function paintEmpty(){g.fillStyle='#cdeff3';g.fillRect(0,0,288,512);g.fillStyle='#0e1a2b';g.font='16px Georgia';g.textAlign='center';g.fillText('Cargando partida…',144,256);}
 function panel(i){const f=D.frames[i],q0=f[4],q1=f[5],lo=Math.min(q0,q1,0),hi=Math.max(q0,q1,2.2);
 const pc=v=>Math.max(4,(v-lo)/(hi-lo)*100)+'%';$('q0').style.width=pc(q0);$('q1').style.width=pc(q1);$('v0').textContent=q0.toFixed(2);$('v1').textContent=q1.toFixed(2);
 $('q0').className=q0>=q1?'win':'';$('q1').className=q1>q0?'win':'';
 $('act').textContent=i?('Paso '+i+': elige '+(f[3]?'saltar':'no hacer nada')+', la acción con mayor valor Q.'):'Inicio de la partida';
 $('pg').style.width=(i/(D.frames.length-1)*100)+'%';}
-function tick(){if(paused)return;draw(k);panel(k);if(++k>=D.frames.length){clearInterval(timer);k=D.frames.length-1;}}
-function start(){clearInterval(timer);k=0;paused=false;$('pp').textContent='Pausa';timer=setInterval(tick,+$('sp').value);}
-async function run(){clearInterval(timer);$('go').disabled=true;$('go').textContent='Calculando…';
-const r=await fetch('/api/play?seed='+$('seed').value+'&max_steps='+$('ms').value+'&learn='+$('lr').value);D=await r.json();$('go').disabled=false;$('go').textContent='Jugar partida';
-$('sc').textContent=D.score;$('st').textContent=D.steps;const rs=$('rs');rs.textContent=D.crashed?'Chocó':'Llegó al límite';rs.className=D.crashed?'bad':'ok';const cp=$('cmp');if(D.base_score!==null){cp.style.display='block';cp.textContent='Sin aprendizaje obtuvo '+D.base_score+' puntos. Con '+D.learn+' episodios de aprendizaje en vivo, '+D.score+'.';}else cp.style.display='none';start();}
-$('go').onclick=run;$('lr').onchange=run;$('rp').onclick=()=>D&&start();$('sp').onchange=()=>D&&!paused&&k<D.frames.length-1&&(clearInterval(timer),timer=setInterval(tick,+$('sp').value));
-$('rnd').onclick=()=>{$('seed').value=Math.floor(Math.random()*90000);run();};
+function tick(){if(paused)return;draw(k);panel(k);if(++k>=D.frames.length){clearInterval(timer);k=D.frames.length-1;finish();}}
+function finish(){const t0=performance.now();
+ $('live').textContent='Partida terminada: '+D.score+' puntos en '+D.steps+' pasos. '+(D.crashed?'El agente chocó.':'Llegó al límite de pasos.');
+ const step=t=>{ovA=reduce?1:Math.min(1,(t-t0)/220);draw(D.frames.length-1);if(ovA<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+function start(){clearInterval(timer);k=0;paused=false;ovA=0;$('pp').textContent='Pausa';timer=setInterval(tick,+$('sp').value);}
+function setBusy(b){$('go').disabled=b;$('go').textContent=b?'Calculando…':'Jugar partida';$('go').setAttribute('aria-busy',String(b));}
+async function run(){clearInterval(timer);ovA=0;$('err').hidden=true;setBusy(true);
+ try{const r=await fetch('/api/play?seed='+$('seed').value+'&max_steps='+$('ms').value+'&learn='+$('lr').value);if(!r.ok)throw new Error(r.status);D=await r.json();}
+ catch(e){setBusy(false);$('err').hidden=false;$('live').textContent='No se pudo calcular la partida.';return;}
+ setBusy(false);
+ $('sc').textContent=D.score;$('st').textContent=D.steps;const rs=$('rs');rs.textContent=D.crashed?'Chocó':'Llegó al límite';rs.className=D.crashed?'bad':'ok';
+ const cp=$('cmp');if(D.base_score!==null){cp.style.display='block';cp.textContent='Sin aprendizaje obtuvo '+D.base_score+' puntos. Con '+D.learn+' episodios de aprendizaje en vivo, '+D.score+'.';}else cp.style.display='none';
+ start();}
 function toggle(){if(!D)return;paused=!paused;$('pp').textContent=paused?'Seguir':'Pausa';}
-$('pp').onclick=toggle;addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();toggle();}});
-run();
+$('go').onclick=run;$('retry').onclick=run;$('lr').onchange=run;$('rp').onclick=()=>D&&start();
+$('sp').onchange=()=>{if(D&&!paused&&k<D.frames.length-1){clearInterval(timer);timer=setInterval(tick,+$('sp').value);}};
+$('rnd').onclick=()=>{$('seed').value=Math.floor(Math.random()*90000);run();};
+$('pp').onclick=toggle;cv.onclick=toggle;
+addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();toggle();}});
+paintEmpty();run();
 </script></body></html>"""
