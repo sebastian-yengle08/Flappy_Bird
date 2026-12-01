@@ -78,7 +78,8 @@ header h1{margin:0;font-size:1.65rem}header p{margin:4px 0 0;color:#dbe5f7;font-
 .logo{width:46px;height:46px;border-radius:50%;background:#f7d51d;border:3px solid #fff;flex:none;position:relative}
 .logo:after{content:"";position:absolute;right:8px;top:12px;width:9px;height:9px;background:#fff;border-radius:50%;box-shadow:2px 0 0 -3px #000}
 main{max-width:1000px;margin:0 auto;padding:22px 16px 30px;display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
-@media(max-width:780px){main{grid-template-columns:1fr}}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr)}}
+.card{min-width:0}main>div{min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 2px 6px rgba(31,56,100,.08)}
 .card+.card{margin-top:18px}
 .card h2{font-size:.95rem;margin:0 0 12px;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
