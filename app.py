@@ -27,30 +27,72 @@ def _q(s):
     return round(float(v[0]), 3), round(float(v[1]), 3)
 
 
-def play(seed: int, max_steps: int):
-    """Un episodio con política greedy (ε = 0). Devuelve fotogramas compactos."""
+def _rollout(agent, seed, max_steps, record=False):
     env = FlappyBirdEnv(max_steps=max_steps)
     s = _disc.discretize(env.reset(seed))
     snap = env.snapshot()
-    frames = [[round(snap["y"], 1), [[p[0], p[1]] for p in snap["pipes"]], 0, 0, *_q(s)]]
+    frames = [[round(snap["y"], 1), [[p[0], p[1]] for p in snap["pipes"]], 0, 0, *_q(s)]] if record else None
     while True:
-        q = _q(s)
-        a = _agent.select_action(s, greedy=True)
+        q = _q(s) if record else None
+        a = agent.select_action(s, greedy=True)
         obs, _, done, info = env.step(a)
         s = _disc.discretize(obs)
-        snap = env.snapshot()
-        frames.append([round(snap["y"], 1), [[p[0], p[1]] for p in snap["pipes"]], snap["score"], a, *q])
+        if record:
+            snap = env.snapshot()
+            frames.append([round(snap["y"], 1), [[p[0], p[1]] for p in snap["pipes"]], snap["score"], a, *q])
         if done:
             return frames, info["score"], info["crashed"]
+
+
+def _learn(seed: int, max_steps: int, episodes: int):
+    """Aprendizaje en vivo: parte de la Q-Table entrenada y repite hasta `episodes` episodios de
+    Q-Learning (ε = 0.1) sobre la misma semilla. Tras cada episodio se evalúa la política greedy en
+    esa partida y se conserva el mejor checkpoint (misma idea que la validación del informe).
+    Es sin estado: no modifica la Q-Table publicada."""
+    ag = QLearningAgent(CONFIG, seed=seed)
+    ag.Q = _agent.Q.copy()
+    ag.eps = 0.1
+    best_Q, best = ag.Q.copy(), _rollout(ag, seed, max_steps)[1]
+    env = FlappyBirdEnv(max_steps=max_steps)
+    for _ in range(episodes):
+        s = _disc.discretize(env.reset(seed))
+        while True:
+            a = ag.select_action(s)
+            obs, r, done, info = env.step(a)
+            s2 = _disc.discretize(obs)
+            ag.update(s, a, r, s2, info["crashed"])
+            s = s2
+            if done:
+                break
+        score, crashed = _rollout(ag, seed, max_steps)[1:]
+        if score > best:
+            best, best_Q = score, ag.Q.copy()
+            if not crashed:
+                break
+    ag.Q = best_Q
+    ag.eps = 0.0
+    return ag
+
+
+def play(seed: int, max_steps: int, learn: int = 0):
+    """Un episodio con política greedy (ε = 0). Devuelve fotogramas compactos."""
+    base_score = None
+    agent = _agent
+    if learn > 0:
+        base_score = _rollout(_agent, seed, max_steps)[1]
+        agent = _learn(seed, max_steps, learn)
+    frames, score, crashed = _rollout(agent, seed, max_steps, record=True)
+    return frames, score, crashed, base_score
 
 
 @app.get("/api/play")
 def api_play():
     seed = request.args.get("seed", 10000, type=int)
     max_steps = min(max(request.args.get("max_steps", 1500, type=int), 50), 3000)
-    frames, score, crashed = play(seed, max_steps)
+    learn = min(max(request.args.get("learn", 0, type=int), 0), 1000)
+    frames, score, crashed, base = play(seed, max_steps, learn)
     E = FlappyBirdEnv
-    return jsonify(frames=frames, score=score, crashed=crashed, steps=len(frames) - 1,
+    return jsonify(frames=frames, score=score, crashed=crashed, steps=len(frames) - 1, learn=learn, base_score=base,
                    env=dict(W=E.W, H=E.H, GROUND=E.GROUND, BIRD_X=E.BIRD_X, BIRD_R=E.BIRD_R,
                             PIPE_W=E.PIPE_W, GAP=E.GAP))
 
@@ -99,6 +141,7 @@ button.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}button
 .qrow{display:grid;grid-template-columns:96px 1fr 52px;gap:8px;align-items:center;font-size:.86rem;margin:8px 0}
 .qb{height:14px;background:#e6ebf5;border-radius:7px;overflow:hidden}.qb i{display:block;height:100%;width:0;background:#9db0cf;transition:width .08s}
 .qb i.win{background:var(--navy)}
+.note{font-size:.8rem;color:#222;margin:8px 0 0}
 .dec{margin:12px 0 0;padding:8px 10px;background:var(--bg);border-left:4px solid var(--navy);border-radius:4px;font-size:.9rem}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
 td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{background:#d9e2f3}
@@ -118,6 +161,7 @@ footer{text-align:center;font-size:.85rem;padding:0 16px 30px}footer a{color:var
 <div>
 <section class="card"><h2>Resultado</h2>
 <div class="m"><div><small>Puntaje</small><b id="sc">–</b></div><div><small>Pasos</small><b id="st">–</b></div><div><small>Final</small><b id="rs" style="font-size:1.05rem">–</b></div></div>
+<p class="dec" id="cmp" style="display:none"></p>
 </section>
 <section class="card"><h2>Decisión del agente</h2>
 <div class="qrow"><span>Q(no hacer nada)</span><div class="qb"><i id="q0"></i></div><b id="v0">–</b></div>
@@ -131,6 +175,9 @@ estado (dx, dy, vel) → 15×20×12 = 3 600 estados</pre>
 <input id="seed" type="number" value="10000" min="0">
 <label for="ms">Límite de pasos</label>
 <select id="ms"><option>500</option><option>1000</option><option selected>1500</option><option>3000</option></select>
+<label for="lr">Aprendizaje en vivo <small class="h">(reentrena sobre esta misma partida)</small></label>
+<select id="lr"><option value="0" selected>Ninguno (Q-Table entrenada)</option><option value="100">100 episodios</option><option value="500">500 episodios</option><option value="1000">1000 episodios</option></select>
+<p class="note" id="lnote">Con «Ninguno» el agente usa la Q-Table congelada del informe. Con aprendizaje en vivo parte de esa tabla, repite la partida de esta semilla actualizando Q tras cada error y conserva el mejor intento; la Q-Table publicada no cambia.</p>
 <label for="sp">Velocidad</label>
 <select id="sp"><option value="45">Lenta</option><option value="25" selected>Normal</option><option value="10">Rápida</option></select>
 <div class="btns"><button id="go">Jugar episodio</button><button id="rnd" class="alt">Semilla al azar</button></div>
@@ -177,9 +224,9 @@ $('pg').style.width=(i/(D.frames.length-1)*100)+'%';}
 function tick(){if(paused)return;draw(k);panel(k);if(++k>=D.frames.length){clearInterval(timer);k=D.frames.length-1;}}
 function start(){clearInterval(timer);k=0;paused=false;$('pp').textContent='⏯ Pausa';timer=setInterval(tick,+$('sp').value);}
 async function run(){clearInterval(timer);$('go').disabled=true;
-const r=await fetch('/api/play?seed='+$('seed').value+'&max_steps='+$('ms').value);D=await r.json();$('go').disabled=false;
-$('sc').textContent=D.score;$('st').textContent=D.steps;const rs=$('rs');rs.textContent=D.crashed?'Choque':'Límite';rs.className=D.crashed?'bad':'ok';start();}
-$('go').onclick=run;$('rp').onclick=()=>D&&start();$('sp').onchange=()=>D&&!paused&&k<D.frames.length-1&&(clearInterval(timer),timer=setInterval(tick,+$('sp').value));
+const r=await fetch('/api/play?seed='+$('seed').value+'&max_steps='+$('ms').value+'&learn='+$('lr').value);D=await r.json();$('go').disabled=false;
+$('sc').textContent=D.score;$('st').textContent=D.steps;const rs=$('rs');rs.textContent=D.crashed?'Choque':'Límite';rs.className=D.crashed?'bad':'ok';const cp=$('cmp');if(D.base_score!==null){cp.style.display='block';cp.textContent='Sin aprendizaje: '+D.base_score+' puntos → con '+D.learn+' episodios de aprendizaje en vivo: '+D.score+' puntos.';}else cp.style.display='none';start();}
+$('go').onclick=run;$('lr').onchange=run;$('rp').onclick=()=>D&&start();$('sp').onchange=()=>D&&!paused&&k<D.frames.length-1&&(clearInterval(timer),timer=setInterval(tick,+$('sp').value));
 $('rnd').onclick=()=>{$('seed').value=Math.floor(Math.random()*90000);run();};
 function toggle(){if(!D)return;paused=!paused;$('pp').textContent=paused?'▶ Seguir':'⏯ Pausa';}
 $('pp').onclick=toggle;addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();toggle();}});

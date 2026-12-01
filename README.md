@@ -13,7 +13,7 @@ Proyecto de IA — UPAO, curso *IA Principios y Técnicas* (NRC 5028). Agente de
 ## Estructura
 - `src/flappy/` entorno, discretizador, agente y entrenamiento
 - `train.py` entrena y guarda `models/qtable_flappy.npy` / `.pkl`
-- `app.py` aplicación web (Flask) desplegable en Vercel
+- `app.py` aplicación web (Flask) desplegable en Vercel, con modo de aprendizaje en vivo
 - `tests/` 7 pruebas con pytest
 - `docs/` cuaderno de Colab
 
