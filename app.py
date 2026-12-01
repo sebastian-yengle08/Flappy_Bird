@@ -110,86 +110,94 @@ def index():
 PAGE = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agente Q-Learning · Flappy Bird</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1f3864;--ink:#111;--line:#d5ddec;--bg:#eef2f9;--card:#fff;--ok:#2e7d32;--bad:#b3261e}
+:root{--ink:#0e1a2b;--ink2:#1b2b44;--paper:#f4f6f9;--line:#d8dee8;--sea:#0b6e7a;--sea-d:#095763;--sun:#f2b01e;--ok:#1d6b34;--bad:#a3261e;
+--display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--text:'Newsreader',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
-body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);margin:0}
-header{background:linear-gradient(135deg,#1f3864,#2f5597);color:#fff;padding:24px 16px}
-header>div{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header h1{margin:0;font-size:1.65rem}header p{margin:4px 0 0;color:#dbe5f7;font-size:.93rem}
-.logo{width:46px;height:46px;border-radius:50%;background:#f7d51d;border:3px solid #fff;flex:none;position:relative}
-.logo:after{content:"";position:absolute;right:8px;top:12px;width:9px;height:9px;background:#fff;border-radius:50%;box-shadow:2px 0 0 -3px #000}
-main{max-width:1000px;margin:0 auto;padding:22px 16px 30px;display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
-@media(max-width:780px){main{grid-template-columns:minmax(0,1fr)}}
-.card{min-width:0}main>div{min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 2px 6px rgba(31,56,100,.08)}
-.card+.card{margin-top:18px}
-.card h2{font-size:.95rem;margin:0 0 12px;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
-.stage{position:relative;width:288px;max-width:100%;margin:0 auto}
-canvas{display:block;border:2px solid var(--navy);border-radius:8px;width:288px;max-width:100%;height:auto;touch-action:manipulation}
-.bar{height:6px;background:#dbe3f2;border-radius:3px;margin:10px auto 0;width:288px;max-width:100%;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--navy)}
-.tools{display:flex;gap:8px;justify-content:center;margin-top:10px}
-.m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
-.m div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
-.m small{display:block;color:#222;font-size:.76rem}.m b{font-size:1.55rem;color:var(--navy)}
-label{display:block;font-size:.86rem;margin:12px 0 4px;font-weight:bold}
-input,select{padding:8px;border:1px solid #9db0cf;border-radius:6px;width:100%;font:inherit;background:#fff}
-button{padding:9px 14px;background:var(--navy);color:#fff;border:0;border-radius:6px;cursor:pointer;font:inherit}
-button:hover{background:#2f5597}button:disabled{opacity:.6;cursor:wait}
-button.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}button.alt:hover{background:#e8eefa}
-.btns{display:flex;gap:8px;margin-top:14px}.btns button{flex:1}
-.qrow{display:grid;grid-template-columns:96px 1fr 52px;gap:8px;align-items:center;font-size:.86rem;margin:8px 0}
-.qb{height:14px;background:#e6ebf5;border-radius:7px;overflow:hidden}.qb i{display:block;height:100%;width:0;background:#9db0cf;transition:width .08s}
-.qb i.win{background:var(--navy)}
-.note{font-size:.8rem;color:#222;margin:8px 0 0}
-.dec{margin:12px 0 0;padding:8px 10px;background:var(--bg);border-left:4px solid var(--navy);border-radius:4px;font-size:.9rem}
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{background:#d9e2f3}
-pre{background:var(--bg);padding:10px;border-radius:6px;font-size:.78rem;overflow:auto;margin:12px 0 0}
-small.h{color:#222;font-weight:normal}
-footer{text-align:center;font-size:.85rem;padding:0 16px 30px}footer a{color:var(--navy)}
-#rs.ok{color:var(--ok)}#rs.bad{color:var(--bad)}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--text)}
+.top{max-width:1120px;margin:0 auto;padding:28px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.top h1{font:700 clamp(1.7rem,3.4vw,2.5rem)/1.05 var(--display);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.top p{margin:8px 0 0;color:#2b3a50;max-width:46ch;text-wrap:pretty}
+.top nav{display:flex;gap:18px;font:500 .95rem var(--display)}
+.top nav a{color:var(--sea-d);text-decoration:none;border-bottom:1.5px solid currentColor;padding:6px 0}
+.top nav a:hover{color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:20px 20px 56px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:28px}.stage{position:static}}
+.stage{position:sticky;top:16px;background:var(--ink);border-radius:26px;padding:14px 14px 16px;box-shadow:0 1px 2px rgba(14,26,43,.18),0 18px 40px -18px rgba(14,26,43,.5)}
+.stage canvas{display:block;width:100%;max-width:312px;height:auto;margin:0 auto;border-radius:12px;outline:1px solid rgba(255,255,255,.12);outline-offset:-1px}
+.prog{height:4px;background:#2a3b57;border-radius:2px;margin:14px 2px 0;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--sun)}
+.tools{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.stage .ghost{background:transparent;color:#e8eef8;border:1px solid #3a4d6c}
+.stage .ghost:hover{background:#1b2b44}
+button{font:500 .95rem var(--display);padding:11px 16px;min-height:44px;border:0;border-radius:10px;background:var(--sea);color:#fff;cursor:pointer;
+ transition-property:transform,background-color,box-shadow;transition-duration:150ms;transition-timing-function:ease-out}
+button:hover{background:var(--sea-d)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:progress}
+button.line{background:#fff;color:var(--sea-d);box-shadow:inset 0 0 0 1.5px var(--sea)}button.line:hover{background:#e6f1f2}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding:22px 0;border-top:2px solid var(--ink)}section:first-child{padding-top:18px;border-top:0}
+h2{font:700 1.15rem/1.2 var(--display);margin:0 0 14px;letter-spacing:-.01em}
+.nums{display:grid;grid-template-columns:repeat(3,1fr)}
+.nums div{padding:0 16px;border-left:1px solid var(--line)}.nums div:first-child{padding-left:0;border-left:0}
+.nums b{display:block;font:700 clamp(2rem,4vw,2.9rem)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nums span{font-size:.92rem;color:#2b3a50}
+#rs{font-size:1.5rem;padding-top:.5rem}#rs.ok{color:var(--ok)}#rs.bad{color:var(--bad)}
+.cmp{margin:16px 0 0;padding:10px 14px;background:#fff;border-radius:10px;border-left:5px solid var(--sun);text-wrap:pretty}
+.gauge{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center;margin:10px 0}
+@media(max-width:480px){.gauge{grid-template-columns:104px minmax(0,1fr) 46px;font-size:.92rem}}
+.track{height:18px;background:#e3e8f0;border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:#9aa9c0;border-radius:9px;transition-property:width,background-color;transition-duration:120ms;transition-timing-function:ease-out}
+.track i.win{background:var(--sun)}
+.gauge b{font:600 1rem var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.why{margin:12px 0 0;color:#2b3a50;text-wrap:pretty}
+.rule{margin:14px 0 0;padding:10px 12px;background:#e9eef5;border-radius:8px;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:auto}
+label{display:block;font:600 .95rem var(--display);margin:14px 0 5px}
+label small{font:400 .88rem var(--text);color:#2b3a50}
+input,select{width:100%;min-height:44px;padding:9px 12px;border:1px solid #aab7cb;border-radius:10px;background:#fff;color:var(--ink);font:1rem var(--text)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.hint{font-size:.9rem;color:#2b3a50;margin:8px 0 0;text-wrap:pretty}
+.btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.btns button{flex:1 1 150px}
+table{width:100%;border-collapse:collapse;font-size:.97rem}
+th,td{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line)}th{font:600 .92rem var(--display);color:#2b3a50}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.foot{max-width:1120px;margin:0 auto;padding:0 20px 40px;color:#2b3a50;font-size:.92rem}
+@media(prefers-reduced-motion:reduce){button,.track i{transition:none}}
 </style></head><body>
-<header><div><span class="logo"></span><div><h1>Agente Q-Learning para Flappy Bird</h1>
-<p>IA Principios y Técnicas · UPAO (NRC 5028) — política greedy (ε = 0) sobre la Q-Table entrenada</p></div></div></header>
+<header class="top"><div><h1>Un agente que aprendió a jugar Flappy Bird</h1>
+<p>Decide mirando una tabla de 7 200 valores Q. Elige una partida y observa qué valor gana en cada paso.</p></div>
+<nav><a href="https://github.com/sebastian-yengle08/Flappy_Bird" target="_blank" rel="noopener">Código</a><a href="https://colab.research.google.com/drive/1pZurb6Atj5QT_7hb1Ha10muqQY7Yf_aH" target="_blank" rel="noopener">Cuaderno</a></nav></header>
 <main>
-<section class="card"><h2>Partida</h2>
-<div class="stage"><canvas id="c" width="288" height="512"></canvas></div>
-<div class="bar"><i id="pg"></i></div>
-<div class="tools"><button id="pp" class="alt" title="Espacio">⏯ Pausa</button><button id="rp" class="alt">↺ Repetir</button></div>
-</section>
+<div class="stage"><canvas id="c" width="288" height="512" aria-label="Partida de Flappy Bird jugada por el agente"></canvas>
+<div class="prog"><i id="pg"></i></div>
+<div class="tools"><button id="pp" class="ghost" title="Barra espaciadora">Pausa</button><button id="rp" class="ghost">Repetir</button></div></div>
 <div>
-<section class="card"><h2>Resultado</h2>
-<div class="m"><div><small>Puntaje</small><b id="sc">–</b></div><div><small>Pasos</small><b id="st">–</b></div><div><small>Final</small><b id="rs" style="font-size:1.05rem">–</b></div></div>
-<p class="dec" id="cmp" style="display:none"></p>
-</section>
-<section class="card"><h2>Decisión del agente</h2>
-<div class="qrow"><span>Q(no hacer nada)</span><div class="qb"><i id="q0"></i></div><b id="v0">–</b></div>
-<div class="qrow"><span>Q(saltar)</span><div class="qb"><i id="q1"></i></div><b id="v1">–</b></div>
-<p class="dec" id="act">Pulsa «Jugar episodio» para comenzar.</p>
-<pre>Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') − Q(s,a)]
-estado (dx, dy, vel) → 15×20×12 = 3 600 estados</pre>
-</section>
-<section class="card"><h2>Episodio</h2>
-<label for="seed">Semilla del entorno <small class="h">(10000–10199: semillas de prueba del informe)</small></label>
+<section><h2>Resultado de la partida</h2>
+<div class="nums"><div><b id="sc">–</b><span>Puntaje</span></div><div><b id="st">–</b><span>Pasos</span></div><div><b id="rs">–</b><span>Final</span></div></div>
+<p class="cmp" id="cmp" style="display:none"></p></section>
+<section><h2>Qué decide el agente</h2>
+<p class="hint" style="margin:-6px 0 8px">Valor Q de cada acción en el paso actual. Gana la barra amarilla.</p>
+<div class="gauge"><span>No hacer nada</span><div class="track"><i id="q0"></i></div><b id="v0">–</b></div>
+<div class="gauge"><span>Saltar</span><div class="track"><i id="q1"></i></div><b id="v1">–</b></div>
+<p class="why" id="act">Pulsa «Jugar partida» para empezar.</p>
+<div class="rule">Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') − Q(s,a)]<br>estado (dx, dy, vel) → 15×20×12 = 3 600 estados</div></section>
+<section><h2>Configura la partida</h2>
+<label for="seed">Semilla <small>(10000–10199 son las semillas de prueba del informe)</small></label>
 <input id="seed" type="number" value="10000" min="0">
-<label for="ms">Límite de pasos</label>
-<select id="ms"><option>500</option><option>1000</option><option selected>1500</option><option>3000</option></select>
-<label for="lr">Aprendizaje en vivo <small class="h">(reentrena sobre esta misma partida)</small></label>
-<select id="lr"><option value="0" selected>Ninguno (Q-Table entrenada)</option><option value="100">100 episodios</option><option value="500">500 episodios</option><option value="1000">1000 episodios</option></select>
-<p class="note" id="lnote">Con «Ninguno» el agente usa la Q-Table congelada del informe. Con aprendizaje en vivo parte de esa tabla, repite la partida de esta semilla actualizando Q tras cada error y conserva el mejor intento; la Q-Table publicada no cambia.</p>
-<label for="sp">Velocidad</label>
-<select id="sp"><option value="45">Lenta</option><option value="25" selected>Normal</option><option value="10">Rápida</option></select>
-<div class="btns"><button id="go">Jugar episodio</button><button id="rnd" class="alt">Semilla al azar</button></div>
-</section>
-<section class="card"><h2>Resultados del informe (semilla 42)</h2>
-<table><tr><th>Métrica (200 ep. de prueba)</th><th>Valor</th></tr>
+<div class="row2"><div><label for="ms">Límite de pasos</label><select id="ms"><option>500</option><option>1000</option><option selected>1500</option><option>3000</option></select></div>
+<div><label for="sp">Velocidad</label><select id="sp"><option value="45">Lenta</option><option value="25" selected>Normal</option><option value="10">Rápida</option></select></div></div>
+<label for="lr">Aprendizaje en vivo</label>
+<select id="lr"><option value="0" selected>Ninguno: usa la Q-Table entrenada</option><option value="100">100 episodios</option><option value="500">500 episodios</option><option value="1000">1000 episodios</option></select>
+<p class="hint" id="lnote">Con aprendizaje en vivo, el agente repite la partida de esta semilla y corrige Q tras cada error. Conserva el mejor intento. La Q-Table publicada no cambia.</p>
+<div class="btns"><button id="go">Jugar partida</button><button id="rnd" class="line">Semilla al azar</button></div></section>
+<section><h2>Resultados del informe (semilla 42)</h2>
+<table><tr><th>Métrica en 200 partidas de prueba</th><th>Valor</th></tr>
 <tr><td>Puntaje medio</td><td>98.7</td></tr><tr><td>Puntaje máximo</td><td>221</td></tr>
-<tr><td>Supervivencia</td><td>11.5 %</td></tr><tr><td>Agente aleatorio</td><td>0.0</td></tr></table>
-</section>
+<tr><td>Partidas completas sin chocar</td><td>11.5 %</td></tr><tr><td>Agente aleatorio</td><td>0.0</td></tr></table></section>
 </div></main>
-<footer><a href="https://github.com/sebastian-yengle08/Flappy_Bird" target="_blank" rel="noopener">Código en GitHub</a> ·
-<a href="https://colab.research.google.com/drive/1pZurb6Atj5QT_7hb1Ha10muqQY7Yf_aH" target="_blank" rel="noopener">Cuaderno de Colab</a></footer>
+<p class="foot">Proyecto de IA Principios y Técnicas, UPAO (NRC 5028). El agente juega con política greedy (ε = 0).</p>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
 cv.width=288*dpr;cv.height=512*dpr;g.scale(dpr,dpr);
@@ -215,20 +223,20 @@ g.fillStyle='#6aa83a';for(let x=-(off%24);x<E.W;x+=24){g.beginPath();g.moveTo(x,
 const prev=i?D.frames[i-1][0]:y,tilt=Math.max(-.5,Math.min(1.1,(y-prev)*.09));
 bird(E,y,tilt,i&&f[3]===1);
 g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=4;g.lineJoin='round';g.font='bold 38px Georgia';g.textAlign='center';g.strokeText(score,E.W/2,64);g.fillText(score,E.W/2,64);
-if(i===D.frames.length-1){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,200,E.W,90);g.fillStyle='#fff';g.font='bold 24px Georgia';g.lineWidth=0;g.fillText(D.crashed?'Choque':'Límite de pasos',E.W/2,238);g.font='16px Georgia';g.fillText('Puntaje: '+D.score,E.W/2,266);}}
+if(i===D.frames.length-1){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,200,E.W,90);g.fillStyle='#fff';g.font='bold 24px Georgia';g.lineWidth=0;g.fillText(D.crashed?'Chocó':'Llegó al límite',E.W/2,238);g.font='16px Georgia';g.fillText('Puntaje: '+D.score,E.W/2,266);}}
 function panel(i){const f=D.frames[i],q0=f[4],q1=f[5],lo=Math.min(q0,q1,0),hi=Math.max(q0,q1,2.2);
 const pc=v=>Math.max(4,(v-lo)/(hi-lo)*100)+'%';$('q0').style.width=pc(q0);$('q1').style.width=pc(q1);$('v0').textContent=q0.toFixed(2);$('v1').textContent=q1.toFixed(2);
 $('q0').className=q0>=q1?'win':'';$('q1').className=q1>q0?'win':'';
-$('act').textContent=i?('Paso '+i+' → '+(f[3]?'🔼 saltar':'⏬ no hacer nada')+' (elige el mayor valor Q)'):'Inicio del episodio';
+$('act').textContent=i?('Paso '+i+': elige '+(f[3]?'saltar':'no hacer nada')+', la acción con mayor valor Q.'):'Inicio de la partida';
 $('pg').style.width=(i/(D.frames.length-1)*100)+'%';}
 function tick(){if(paused)return;draw(k);panel(k);if(++k>=D.frames.length){clearInterval(timer);k=D.frames.length-1;}}
-function start(){clearInterval(timer);k=0;paused=false;$('pp').textContent='⏯ Pausa';timer=setInterval(tick,+$('sp').value);}
+function start(){clearInterval(timer);k=0;paused=false;$('pp').textContent='Pausa';timer=setInterval(tick,+$('sp').value);}
 async function run(){clearInterval(timer);$('go').disabled=true;
 const r=await fetch('/api/play?seed='+$('seed').value+'&max_steps='+$('ms').value+'&learn='+$('lr').value);D=await r.json();$('go').disabled=false;
-$('sc').textContent=D.score;$('st').textContent=D.steps;const rs=$('rs');rs.textContent=D.crashed?'Choque':'Límite';rs.className=D.crashed?'bad':'ok';const cp=$('cmp');if(D.base_score!==null){cp.style.display='block';cp.textContent='Sin aprendizaje: '+D.base_score+' puntos → con '+D.learn+' episodios de aprendizaje en vivo: '+D.score+' puntos.';}else cp.style.display='none';start();}
+$('sc').textContent=D.score;$('st').textContent=D.steps;const rs=$('rs');rs.textContent=D.crashed?'Chocó':'Llegó al límite';rs.className=D.crashed?'bad':'ok';const cp=$('cmp');if(D.base_score!==null){cp.style.display='block';cp.textContent='Sin aprendizaje obtuvo '+D.base_score+' puntos. Con '+D.learn+' episodios de aprendizaje en vivo, '+D.score+'.';}else cp.style.display='none';start();}
 $('go').onclick=run;$('lr').onchange=run;$('rp').onclick=()=>D&&start();$('sp').onchange=()=>D&&!paused&&k<D.frames.length-1&&(clearInterval(timer),timer=setInterval(tick,+$('sp').value));
 $('rnd').onclick=()=>{$('seed').value=Math.floor(Math.random()*90000);run();};
-function toggle(){if(!D)return;paused=!paused;$('pp').textContent=paused?'▶ Seguir':'⏯ Pausa';}
+function toggle(){if(!D)return;paused=!paused;$('pp').textContent=paused?'Seguir':'Pausa';}
 $('pp').onclick=toggle;addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();toggle();}});
 run();
 </script></body></html>"""
